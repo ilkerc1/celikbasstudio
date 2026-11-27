@@ -1,6 +1,6 @@
 # PROGRESS — celikbasstudio.com
 
-## 2026-11-27 — Daily Orders "App Store’da" + çıkış haberi; Firebase gizlilik metni ayrı dalda (ikisi de CANLI DEĞİL)
+## 2026-11-27 — Daily Orders "App Store’da" + çıkış haberi; Firebase gizlilik metni ayrı dalda (kart+haber CANLIDA: PR #14, `4547e78`; Firebase dalı bekliyor)
 
 İstek: Coffee Stand: Daily Orders oturumu (`local_ba91f4c7…`, sahip onaylı) iki düzeltme gönderdi. Push/merge için sahibe
 sorulacak; Firebase metni 1.0.0 (3) onaylanana kadar `main`'e girmez.
@@ -30,7 +30,7 @@ sorulacak; Firebase metni 1.0.0 (3) onaylanana kadar `main`'e girmez.
   EN/TR Firebase içeriği eşit, HTML dengeli. İki metin önerisi (bölüm başlığı, `?hl=tr` tutarlılığı) uygulandı.
 
 ### Açık
-- **`feature/daily-orders-live`**: sahip onayıyla push → PR → merge (= canlı).
+- ~~`feature/daily-orders-live`~~ ✅ 2026-11-27: sahip "Canlıya al" → PR [#14](https://github.com/ilkerc1/celikbasstudio/pull/14), merge `4547e78`, FTP koşusu başarılı; canlı HTML'de iki `appStoreStatus` hapı + `#news-daily-release` + `id6830947712` görüldü.
 - **`feature/daily-orders-privacy-firebase`**: Daily Orders 1.0.0 (3) yayını onaylanınca `main`'e (gerekirse önce `main`'e
   rebase) ve "Updated" tarihini birleştirme gününe çek. O sürüm mağazaya bu sayfa canlı olmadan çıkmamalı.
 - graphify dosyaları (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.codex/`, `.gitignore`, `.gitattributes`) hâlâ bilerek
