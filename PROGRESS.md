@@ -1,13 +1,14 @@
 # PROGRESS — celikbasstudio.com
 
-## 2026-12-04 — Bütün oyun kartları Balancube kalıbında: kartın tamamı tıklanır; Balancube git'e girdi (PR ile canlıya)
+## 2026-12-04 — Bütün oyun kartları Balancube kalıbında: kartın tamamı tıklanır; Balancube git'e girdi (CANLIDA: PR #15, `cfb1b20`)
 
 İstek: "sitede balancube kısmına bak ve bütün oyun başlıklarını aynı davranış kalıbına getir."
 
 ### Durum (önemli)
 - **Balancube başka bir oturum tarafından eklendi ve FTP ile doğrudan canlıya kondu, git'e girmedi** (canlı
-  `index.html` = yerel çalışma ağacı, 30 Kasım). Commit'lenmemiş: `index.html` içindeki Balancube kartı/TR metinleri/"Eight"
-  sayıları + `balancube/` klasörü (index, privacy, support, görseller); bu dalda commit'lendi, canlıyla bayt bayt aynı. Gizli oyunun adı artık herkese açık **Balancube**; eski
+  `index.html` = yerel çalışma ağacı, 30 Kasım). `index.html` içindeki Balancube kartı/TR metinleri/"Eight" sayıları +
+  `balancube/` klasörü (index, privacy, support, görseller) PR #15 ile git'e girdi; canlıyla bayt bayt aynıydı. Gizli oyunun
+  adı artık herkese açık **Balancube**; eski
   "adını repoya yazma" kuralı bu adla geçersiz (README'deki not güncellenmedi).
 - `balancube/support.html` diğer destek sayfalarından farklı: `site.css` kullanmayan sade sayfa (Balancube oturumunun işi).
 
@@ -30,6 +31,11 @@
   kartların hepsinde aynı 84 px (sarma eşit).
 - Bağımsız kontrol ajanı: önce içine hata konmuş bir kopyada hatayı buldu, sonra asıl değişikliği kontrol etti. Bulduğu tek
   fark Homedawn platform yazısıydı (bilinçli bırakıldı); Ravel dil eki düzeltildi.
+
+- **Canlı** (`https://celikbasstudio.com`, 2026-12-04): `index.html` ve `home.css` repo ile bayt bayt aynı; tarayıcıda 7
+  kartın hepsi doğru sayfaya gidiyor; `balancube/`, `balancube/support.html`, `homedawn/support.html|privacy.html` 200.
+- **Dikkat:** PR #15 birleşince `push` tetiklemesi deploy başlatmadı (3+ dk beklendi). Elle
+  `gh workflow run deploy.yml --ref main` → run 47240461879 başarılı (1 dk 15 sn). Tekrar olursa aynısını yap.
 
 ### Açık
 - README'deki "gizli oyunun adını repoya yazma" notu ve oyun listesi Balancube'e göre güncellenmedi.
