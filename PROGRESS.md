@@ -1,5 +1,42 @@
 # PROGRESS — celikbasstudio.com
 
+## 2026-12-04 — Bütün oyun kartları Balancube kalıbında: kartın tamamı tıklanır; Balancube git'e girdi (PR ile canlıya)
+
+İstek: "sitede balancube kısmına bak ve bütün oyun başlıklarını aynı davranış kalıbına getir."
+
+### Durum (önemli)
+- **Balancube başka bir oturum tarafından eklendi ve FTP ile doğrudan canlıya kondu, git'e girmedi** (canlı
+  `index.html` = yerel çalışma ağacı, 30 Kasım). Commit'lenmemiş: `index.html` içindeki Balancube kartı/TR metinleri/"Eight"
+  sayıları + `balancube/` klasörü (index, privacy, support, görseller); bu dalda commit'lendi, canlıyla bayt bayt aynı. Gizli oyunun adı artık herkese açık **Balancube**; eski
+  "adını repoya yazma" kuralı bu adla geçersiz (README'deki not güncellenmedi).
+- `balancube/support.html` diğer destek sayfalarından farklı: `site.css` kullanmayan sade sayfa (Balancube oturumunun işi).
+
+### Yapılanlar
+- **Kart davranışı**: Balancube kartındaki satır içi `<style>` (`#balancube` stretched link + `:focus-within` çerçeve)
+  genel kurala çevrildi ve [assets/home.css](assets/home.css) sonuna taşındı (`.game-linked`, `.card-link::after{inset:0}`,
+  diğer `.text-link`'ler `position:relative;z-index:1`, `:focus-within` 3px `--accent-ink`). `home.css` yalnız ana sayfanın,
+  o yüzden `site.css`/diğer 14 sayfaya dokunulmadı; `home.css?v=2`.
+- [index.html](index.html): 7 kart `game-linked` + bir `card-link`: Prizmic → privacy, Ravel → oyun sayfası (artık
+  `#en` + `data-localized-href`, Türkçe seçimi taşınıyor), Coffee/Daily/Grumpy/Homedawn → Support (Privacy tıklanabilir kalır),
+  Balancube → oyun sayfası. Her kart bağlantısının adı `aria-labelledby` ile "oyun adı + bağlantı metni".
+- Homedawn kartına diğerleri gibi Support/Privacy eklendi (sayfalar PR #12'den beri vardı, karttan bağlanmıyordu). Karar:
+  alttaki "iOS / Android" yazısı kalktı; Ravel/Daily/Grumpy de platform yazmıyor.
+- Balancube'ün `.index-link`'ine diğerleri gibi aşağı ok, "Explore the game" bağlantısına Ravel'deki sağ ok eklendi.
+- Tiltumi, Mystery ve "coming" kartları bağlantısız: gidecekleri sayfa yok.
+
+### Doğrulama
+- Tarayıcı (yerel `python3 -m http.server 8780`): her kartın açıklama ve görsel alanı doğru adrese gidiyor, Privacy kendi
+  sayfasına; Tiltumi/Mystery tıklanmıyor. `.game-meta` yüksekliği 768–1280 px'te hepsinde 57 px; 375 px'te bağlantılı
+  kartların hepsinde aynı 84 px (sarma eşit).
+- Bağımsız kontrol ajanı: önce içine hata konmuş bir kopyada hatayı buldu, sonra asıl değişikliği kontrol etti. Bulduğu tek
+  fark Homedawn platform yazısıydı (bilinçli bırakıldı); Ravel dil eki düzeltildi.
+
+### Açık
+- README'deki "gizli oyunun adını repoya yazma" notu ve oyun listesi Balancube'e göre güncellenmedi.
+- `balancube/support.html` diğer oyunlarınki gibi `site.css` düzenine alınabilir (Balancube oturumuyla).
+- Alttaki İletişim bölümü ve footer'da Homedawn destek/gizlilik bağlantıları yok (bu işin bölgesi dışında).
+- `site.css` içindeki `.game-mystery-paired` kuralları artık kullanılmıyor (Mystery 8 kartla tam genişlikte).
+
 ## 2026-11-27 — Daily Orders "App Store’da" + çıkış haberi; Firebase gizlilik metni ayrı dalda (kart+haber CANLIDA: PR #14, `4547e78`; Firebase dalı bekliyor)
 
 İstek: Coffee Stand: Daily Orders oturumu (`local_ba91f4c7…`, sahip onaylı) iki düzeltme gönderdi. Push/merge için sahibe
