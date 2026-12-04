@@ -16,3 +16,8 @@
   .hero-stage .hero-grid{align-content:start;min-height:0;padding-bottom:250px}
 }
 @media print{.hero-canvas,.hero-stage::after{display:none}.hero-stage .hero-grid{min-height:0;padding-bottom:24px}}
+/* Game cards: the .card-link covers the whole card (stretched ::after); the card's other links stay above it. */
+.game-linked{position:relative}
+.game-linked .card-link::after{content:'';position:absolute;inset:0}
+.game-linked .text-link:not(.card-link){position:relative;z-index:1}
+.game-linked:focus-within{outline:3px solid var(--accent-ink);outline-offset:3px}
