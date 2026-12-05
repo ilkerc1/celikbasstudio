@@ -1,5 +1,31 @@
 # PROGRESS — celikbasstudio.com
 
+## 2026-12-06 — README Balancube'e göre; İletişim'e Homedawn destek/gizlilik (yerel dal, CANLI DEĞİL)
+
+İstek: yeniden başlatmadan sonra "duran bütün işleri devam ettir" (onaya bağlı olmayan açık işler). Push/merge/yayın
+onayı yok; iş `feature/contact-homedawn-readme` dalında yerel commit.
+
+### Yapılanlar
+- [README.md](README.md): oyun listesine Balancube eklendi, "Yakında" ibaresi kalktı. Eski "gizli oyunun adını yazma"
+  notu genelleştirildi: Mystery kartı duyurulmamış oyunlar için, duyurulmamış adlar repoya yazılmaz. Dosya listesine
+  `homedawn/` ve `balancube/` sayfaları eklendi. `home.css` satırına kart davranışı yazıldı, `?v=N` kuralına `home.css` eklendi.
+- [index.html](index.html) İletişim → Destek kutusu: Daily Orders'tan sonra "Homedawn support / privacy" (aynı
+  `text-link` + `#en` + `data-localized-href` kalıbı), TR anahtarları `homedawnSupport` "Homedawn destek",
+  `homedawnPrivacy` "Homedawn gizlilik".
+- Karar: **footer'a dokunulmadı.** Footer yalnız Coffee Stand + Kullanım Koşulları taşıyor (tek oyun); Homedawn'u eklemek
+  oradaki seçimi keyfileştirir. Footer'a hangi oyunların gireceği istenirse ayrıca karar.
+
+### Doğrulama
+- Tarayıcı (yerel `python3 -m http.server 8765`, `.claude/launch.json` "site"): Destek kutusunda 6 bağlantı, EN'de `#en`,
+  TR'de "Homedawn destek/gizlilik" + `#tr`; `homedawn/support.html|privacy.html` 200. Masaüstü ve 375 px ekran görüntüsü:
+  bağlantılar diğerleri gibi sarıyor. Ayrı kontrol ajanı çalıştırılmadı (mevcut iki bağlantının birebir kopyası).
+
+### Açık
+- Bu dal push/merge/yayın için kullanıcı onayı bekliyor (`main` push'u FTP ile canlıya gider; birleşince deploy
+  tetiklenmezse `gh workflow run deploy.yml --ref main`).
+- İletişim'de Grumpy Lift ve Balancube destek/gizlilik bağlantıları da yok; istenirse aynı kalıpla eklenir.
+- `balancube/support.html` `site.css` düzenine alınabilir; `.game-mystery-paired` kuralları kullanılmıyor.
+
 ## 2026-12-04 — Bütün oyun kartları Balancube kalıbında: kartın tamamı tıklanır; Balancube git'e girdi (CANLIDA: PR #15, `cfb1b20`)
 
 İstek: "sitede balancube kısmına bak ve bütün oyun başlıklarını aynı davranış kalıbına getir."
@@ -38,9 +64,8 @@
   `gh workflow run deploy.yml --ref main` → run 47240461879 başarılı (1 dk 15 sn). Tekrar olursa aynısını yap.
 
 ### Açık
-- README'deki "gizli oyunun adını repoya yazma" notu ve oyun listesi Balancube'e göre güncellenmedi.
+- ~~README Balancube notu~~ ve ~~İletişim'de Homedawn~~ → 2026-12-06 bloğunda yapıldı (yerel dal).
 - `balancube/support.html` diğer oyunlarınki gibi `site.css` düzenine alınabilir (Balancube oturumuyla).
-- Alttaki İletişim bölümü ve footer'da Homedawn destek/gizlilik bağlantıları yok (bu işin bölgesi dışında).
 - `site.css` içindeki `.game-mystery-paired` kuralları artık kullanılmıyor (Mystery 8 kartla tam genişlikte).
 
 ## 2026-11-27 — Daily Orders "App Store’da" + çıkış haberi; Firebase gizlilik metni ayrı dalda (kart+haber CANLIDA: PR #14, `4547e78`; Firebase dalı bekliyor)
