@@ -1,5 +1,35 @@
 # PROGRESS — celikbasstudio.com
 
+## 2026-12-06 — Tiltumi gizlilik + destek sayfaları (CANLIDA: `582efa6`)
+
+İstek (Tiltumi release oturumundan, sahip onayıyla "Evet, yayınla"): mağaza kayıtlarının gösterdiği
+`https://celikbasstudio.com/tiltumi/privacy.html` ve `support.html` 404 idi; Google Play App content adımı gizlilik URL'si istiyor.
+
+### Yapılanlar
+- **[tiltumi/privacy.html](tiltumi/privacy.html)**: metin `Tiltumi/store/privacy-page.md`'den (EN + TR), anlam değişmedi:
+  ilerleme/ayarlar yalnız cihazda, hesap yok, reklam/takip yok; tam oyun tek seferlik IAP, **Unity In-App Purchasing**
+  satın alma/geri yüklemede satın alma bilgisi + teknik cihaz bilgisini (kurulum kimliği, model, OS, dil, iOS'ta IDFV) Unity'ye
+  gönderir (Unity gizlilik bağlantısı var); 13 yaş altına yönelik değil. Taslaktaki iki boşluk dolduruldu: iletişim =
+  sitenin her yerdeki e-postası; yürürlük tarihi "yayın tarihi" yerine somut **6 Aralık 2026** (Grumpy Lift sayfaları gibi).
+- **[tiltumi/support.html](tiltumi/support.html)**: Grumpy Lift destek sayfası uyarlandı. Gerçekler oyunun kendi
+  yerelleştirmesinden alındı: geri yükleme **Ayarlar → Satın alımları geri yükle** (`ui.settings`, `store.restore`), "yeni
+  kurulumda geri yükleme için bir kez bağlantı gerekir" (`store.restore.failed`), dil Ayarlar'dan. 100 bölüm, 1–10 ücretsiz,
+  tek satın alma "Tam oyun" hepsini açar, abonelik/reklam yok, internet/hesap gerekmez, yedi dil. Grumpy'deki ipucu/geri alma,
+  "kilit ekranında da geri yükleme" ve "cihaz yedeğinden ilerleme dönebilir" maddeleri Tiltumi için doğrulanmadığından alınmadı.
+- Şablon Grumpy Lift sayfalarıyla birebir (başlık, EN/TR geçişi, `site.css?v=6`, altbilgi, Kullanım koşulları bağlantısı);
+  yeni CSS/JS yok. **Adres yok** (örnek sayfalarda da yoktu; sahip kuralı).
+- [index.html](index.html) Tiltumi kartı: Homedawn kalıbıyla Destek + Gizlilik bağlantıları; durum **"Coming soon / Yakında"**
+  kaldı, mağaza bağlantısı yok. İletişim bölümündeki destek listesine Tiltumi eklenmedi (Grumpy de orada yok; istenmedi).
+- Not: commit, paylaşılan checkout'a dokunmadan geçici index ile `origin/main` üzerine kuruldu (aynı klasörde başka oturum
+  çalışıyordu). İlk denemede eski `index.html` tabanı yüzünden yanlış commit oluştu; push edilmeden atıldı.
+
+### Doğrulama
+- Canlı: iki URL `curl -sI` → 200, içerik geldi; ikinci denemede (~40 sn) 200; başlık ve içerik doğru. Tarayıcı: TR destek sayfası ve ana sayfa kartı ("Yakında" + Destek/Gizlilik) doğru.
+
+### Açık
+- Tiltumi yayına çıkınca: kart durumunu "iOS / Android"a çevir, mağaza bağlantılarını ekle; gerekirse İletişim listesine
+  Tiltumi destek/gizlilik ekle. Gizlilik metni değişirse (ör. analytics eklenirse) sayfayı ve tarihi güncelle.
+
 ## 2026-12-06 — Ravel, Prizmic, Daily Orders "iOS / Android" + 5 karta mağaza bağlantıları (CANLIDA)
 
 İstek: "Ravel ve Prizmic zaten yayında ki markette de. Bunları da düzelt." + "Coffee stand Daily Orders'da yayında şu anda. Onu da ekle."
