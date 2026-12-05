@@ -1,5 +1,23 @@
 # PROGRESS — celikbasstudio.com
 
+## 2026-12-06 — Ravel ve Prizmic kartları "iOS / Android" (yerel dal `feature/ravel-prizmic-live`, CANLI DEĞİL)
+
+İstek: "Ravel ve Prizmic zaten yayında ki markette de. Bunları da düzelt."
+
+### Yapılanlar
+- Mağaza kontrolü (2026-12-06): App Store'da Ravel `id6826682721` (12 Kasım 2026), Prizmic `id6797022970`; Google Play'de
+  `com.celikbasstudio.ravel` ve `com.prizmic.game`, geliştirici İlker İbrahim Çelikbaş. İkisi de iki mağazada herkese açık.
+- [index.html](index.html): Ravel etiketi "Coming soon/Yakında", Prizmic "Mobile/Mobil" idi → ikisi de The Coffee Stand gibi
+  `<span lang="en">iOS / Android</span>` (iki mağazada olan oyunun kalıbı; Daily Orders/Grumpy yalnız iOS → "On the App
+  Store"). Kullanılmayan TR anahtarları `prizmicStatus`, `ravelStatus` silindi.
+- Bilerek yapılmadı: Ravel/Prizmic için Haberler'e çıkış haberi ve oyun sayfalarına mağaza bağlantısı (istenmedi).
+
+### Doğrulama
+- Tarayıcı (yerel 8765): iki kartın etiketi EN ve TR'de "iOS / Android", Coffee Stand ile aynı rozet görünümü (375 px).
+
+### Açık
+- Siteye yükleme kullanıcı onayı bekliyor.
+
 ## 2026-12-06 — README Balancube'e göre; İletişim'e Homedawn destek/gizlilik (CANLIDA: PR #16, `8d82f16`)
 
 İstek: yeniden başlatmadan sonra "duran bütün işleri devam ettir" (onaya bağlı olmayan açık işler). Push/merge/yayın
