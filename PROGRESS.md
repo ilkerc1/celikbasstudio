@@ -26,6 +26,9 @@ onayı yoktu; kullanıcı sonra "Evet, canlıya al" dedi → PR #16 birleşti (`
 - PR #15 notu düzeltmesi: o birleşmenin push deploy'u gecikmeli de olsa çalışmış (run 47241799830, 4 dk 48 sn); elle
   tetikleme gereksizdi. Birleşmeden sonra deploy görünmezse önce birkaç dakika bekle.
 - Bu canlı notu yalnız yerel `main`'de commit'li, push edilmedi (yalnız not için yeniden yükleme yapmamak için).
+- Kullanıcı kuralı (2026-12-06): "Hiçbir şeyi GitHub'a refere etme" + "Her şey kendi sitemizde olacak". Sitede yayınlanan
+  dosyalarda GitHub linki yok (bu dosyadaki iki PR linki düz metne çevrildi; yazı tipi lisans metinleri yasal atıf olduğu
+  için istisna). Kullanıcıya yazarken PR linki/numarası, "GitHub'da" denmez; "siteye yüklendi / canlıda" denir.
 - İletişim'de Grumpy Lift ve Balancube destek/gizlilik bağlantıları da yok; istenirse aynı kalıpla eklenir.
 - `balancube/support.html` `site.css` düzenine alınabilir; `.game-mystery-paired` kuralları kullanılmıyor.
 
@@ -101,7 +104,7 @@ sorulacak; Firebase metni 1.0.0 (3) onaylanana kadar `main`'e girmez.
   EN/TR Firebase içeriği eşit, HTML dengeli. İki metin önerisi (bölüm başlığı, `?hl=tr` tutarlılığı) uygulandı.
 
 ### Açık
-- ~~`feature/daily-orders-live`~~ ✅ 2026-11-27: sahip "Canlıya al" → PR [#14](https://github.com/ilkerc1/celikbasstudio/pull/14), merge `4547e78`, FTP koşusu başarılı; canlı HTML'de iki `appStoreStatus` hapı + `#news-daily-release` + `id6830947712` görüldü.
+- ~~`feature/daily-orders-live`~~ ✅ 2026-11-27: sahip "Canlıya al" → PR #14, merge `4547e78`, FTP koşusu başarılı; canlı HTML'de iki `appStoreStatus` hapı + `#news-daily-release` + `id6830947712` görüldü.
 - **`feature/daily-orders-privacy-firebase`**: Daily Orders 1.0.0 (3) yayını onaylanınca `main`'e (gerekirse önce `main`'e
   rebase) ve "Updated" tarihini birleştirme gününe çek. O sürüm mağazaya bu sayfa canlı olmadan çıkmamalı.
 - graphify dosyaları (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.codex/`, `.gitignore`, `.gitattributes`) hâlâ bilerek
@@ -180,7 +183,7 @@ seçti): Grumpy Lift, Homedawn, Tiltumi. Codex'te geliştirilen oyun adı verilm
 - **Repo yerelde**: `ilkerc1/celikbasstudio` → `/Volumes/KIOXIA/Uygulamalar/celikbasstudio` (kullanıcının seçtiği konum).
   Daha önce bu Mac'te hiç klonu yoktu.
 - **Yayın akışı**: önce yalnız yerel dal (kullanıcı "siteyi güncellemeden" dedi) → kullanıcı "pushla" → dal push + PR
-  [#9](https://github.com/ilkerc1/celikbasstudio/pull/9) → kullanıcı "Merge et, canlıya al" → merge commit `1cb7d2a`
+  #9 → kullanıcı "Merge et, canlıya al" → merge commit `1cb7d2a`
   (`main`). `deploy.yml` FTP koşusu 44666838272 başarılı.
 - **`index.html`**: 3 yeni kart (`#grumpy-lift`, `#homedawn`, `#tiltumi`), Daily Orders'tan sonra ve Mystery'den önce.
   Mevcut kartlarla aynı yapı: `data-i18n` metinler + TR karşılıkları betikteki `translations.tr` içinde, `data-i18n-alt`,
