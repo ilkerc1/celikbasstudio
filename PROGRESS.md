@@ -1,8 +1,9 @@
 # PROGRESS — celikbasstudio.com
 
-## 2026-12-06 — Ravel, Prizmic ve Daily Orders kartları "iOS / Android" (yerel dal `feature/ravel-prizmic-live`, CANLI DEĞİL)
+## 2026-12-06 — Ravel, Prizmic, Daily Orders "iOS / Android" + 5 karta mağaza bağlantıları (CANLIDA)
 
 İstek: "Ravel ve Prizmic zaten yayında ki markette de. Bunları da düzelt." + "Coffee stand Daily Orders'da yayında şu anda. Onu da ekle."
++ "Oyunların mağaza bağlantılarını da ekle. daha başka bir şey kalmadı, direk yayına al."
 
 ### Yapılanlar
 - Mağaza kontrolü (2026-12-06): App Store'da Ravel `id6826682721` (12 Kasım 2026), Prizmic `id6797022970`; Google Play'de
@@ -16,13 +17,20 @@
 - [index.html](index.html): Ravel etiketi "Coming soon/Yakında", Prizmic "Mobile/Mobil" idi → ikisi de The Coffee Stand gibi
   `<span lang="en">iOS / Android</span>` (iki mağazada olan oyunun kalıbı; Daily Orders/Grumpy yalnız iOS → "On the App
   Store"). Kullanılmayan TR anahtarları `prizmicStatus`, `ravelStatus` silindi.
-- Bilerek yapılmadı: Ravel/Prizmic için Haberler'e çıkış haberi ve oyun sayfalarına mağaza bağlantısı (istenmedi).
+- **Mağaza bağlantıları** ([index.html](index.html), [assets/home.css](assets/home.css), `home.css?v=3`): açıklamanın altına
+  `.game-stores` satırı, `text-link` "App Store" / "Google Play" (`lang="en"`, çeviri yok, özel ad), adı `aria-labelledby`
+  "oyun adı + mağaza". Prizmic, Ravel, The Coffee Stand, Daily Orders → ikisi; Grumpy Lift → yalnız App Store. Adresler:
+  `https://apps.apple.com/app/id<ID>` (Haberler'deki kalıp) ve `https://play.google.com/store/apps/details?id=<paket>`.
+  Karar: satır önce `.game-meta` içindeydi → Grumpy/Homedawn yan yana çizgileri 48 px kaydı; açıklamanın altına alındı ve
+  `.game-stores+.game-meta` site.css'teki `.game-description+.game-meta` çizgisini kopyalıyor (site.css'e dokunmamak için).
+- Bilerek yapılmadı: Ravel/Prizmic çıkış haberi; Ravel oyun sayfasına mağaza bağlantısı.
 
 ### Doğrulama
-- Tarayıcı (yerel 8765): iki kartın etiketi EN ve TR'de "iOS / Android", Coffee Stand ile aynı rozet görünümü (375 px).
+- Tarayıcı (yerel 8765): etiketler EN/TR "iOS / Android". 1280 px'te her çiftin `.game-meta` üstü aynı, hepsi 57 px; 20 bağlantının
+  hepsi merkezinden tıklanıyor ve ≥44 px (375 px'te de). 9 mağaza adresi 200.
 
 ### Açık
-- Siteye yükleme kullanıcı onayı bekliyor.
+- Grumpy Lift/Homedawn/Tiltumi/Balancube Play'de açılınca etiket + Google Play bağlantısı ekle.
 
 ## 2026-12-06 — README Balancube'e göre; İletişim'e Homedawn destek/gizlilik (CANLIDA: PR #16, `8d82f16`)
 

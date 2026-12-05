@@ -21,3 +21,6 @@
 .game-linked .card-link::after{content:'';position:absolute;inset:0}
 .game-linked .text-link:not(.card-link){position:relative;z-index:1}
 .game-linked:focus-within{outline:3px solid var(--accent-ink);outline-offset:3px}
+/* Store links: a row under the description, so the divider and footer row stay aligned across cards. */
+.game-stores{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}
+.game-stores+.game-meta{border-top:1px solid var(--line);margin-top:22px;padding-top:12px;min-height:57px}
