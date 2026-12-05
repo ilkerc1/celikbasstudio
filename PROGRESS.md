@@ -10,6 +10,9 @@
   Daily Orders: App Store `id6830947712` (1.0.0) + Google Play `com.celikbasstudio.dailyorders` herkese açık.
 - Daily Orders etiketi "On the App Store" → `iOS / Android`. `appStoreStatus` anahtarı Grumpy Lift için kalıyor (yalnız iOS).
   27 Kasım haberindeki "App Store'da" metni tarihî kayıt, değiştirilmedi.
+- Google Play geliştirici sayfası (2026-12-06) herkese açık tam 4 uygulama listeliyor: The Coffee Stand (`com.ilker.coffeestand`),
+  Daily Orders, Ravel, Prizmic. Grumpy Lift (`com.grumpy.lift`), Homedawn (`com.celikbasstudio.homedawn`), Tiltumi ve Balancube
+  Play'de 404 (herkese açık değil, kapalı test olabilir) → kartları değişmedi. Biri Play'de açılınca etiketini güncelle.
 - [index.html](index.html): Ravel etiketi "Coming soon/Yakında", Prizmic "Mobile/Mobil" idi → ikisi de The Coffee Stand gibi
   `<span lang="en">iOS / Android</span>` (iki mağazada olan oyunun kalıbı; Daily Orders/Grumpy yalnız iOS → "On the App
   Store"). Kullanılmayan TR anahtarları `prizmicStatus`, `ravelStatus` silindi.
