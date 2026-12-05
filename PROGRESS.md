@@ -1,12 +1,15 @@
 # PROGRESS — celikbasstudio.com
 
-## 2026-12-06 — Ravel ve Prizmic kartları "iOS / Android" (yerel dal `feature/ravel-prizmic-live`, CANLI DEĞİL)
+## 2026-12-06 — Ravel, Prizmic ve Daily Orders kartları "iOS / Android" (yerel dal `feature/ravel-prizmic-live`, CANLI DEĞİL)
 
-İstek: "Ravel ve Prizmic zaten yayında ki markette de. Bunları da düzelt."
+İstek: "Ravel ve Prizmic zaten yayında ki markette de. Bunları da düzelt." + "Coffee stand Daily Orders'da yayında şu anda. Onu da ekle."
 
 ### Yapılanlar
 - Mağaza kontrolü (2026-12-06): App Store'da Ravel `id6826682721` (12 Kasım 2026), Prizmic `id6797022970`; Google Play'de
   `com.celikbasstudio.ravel` ve `com.prizmic.game`, geliştirici İlker İbrahim Çelikbaş. İkisi de iki mağazada herkese açık.
+  Daily Orders: App Store `id6830947712` (1.0.0) + Google Play `com.celikbasstudio.dailyorders` herkese açık.
+- Daily Orders etiketi "On the App Store" → `iOS / Android`. `appStoreStatus` anahtarı Grumpy Lift için kalıyor (yalnız iOS).
+  27 Kasım haberindeki "App Store'da" metni tarihî kayıt, değiştirilmedi.
 - [index.html](index.html): Ravel etiketi "Coming soon/Yakında", Prizmic "Mobile/Mobil" idi → ikisi de The Coffee Stand gibi
   `<span lang="en">iOS / Android</span>` (iki mağazada olan oyunun kalıbı; Daily Orders/Grumpy yalnız iOS → "On the App
   Store"). Kullanılmayan TR anahtarları `prizmicStatus`, `ravelStatus` silindi.
