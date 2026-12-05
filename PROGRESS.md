@@ -1,9 +1,9 @@
 # PROGRESS — celikbasstudio.com
 
-## 2026-12-06 — README Balancube'e göre; İletişim'e Homedawn destek/gizlilik (yerel dal, CANLI DEĞİL)
+## 2026-12-06 — README Balancube'e göre; İletişim'e Homedawn destek/gizlilik (CANLIDA: PR #16, `8d82f16`)
 
 İstek: yeniden başlatmadan sonra "duran bütün işleri devam ettir" (onaya bağlı olmayan açık işler). Push/merge/yayın
-onayı yok; iş `feature/contact-homedawn-readme` dalında yerel commit.
+onayı yoktu; kullanıcı sonra "Evet, canlıya al" dedi → PR #16 birleşti (`8d82f16`), push deploy run 47575261751 başarılı.
 
 ### Yapılanlar
 - [README.md](README.md): oyun listesine Balancube eklendi, "Yakında" ibaresi kalktı. Eski "gizli oyunun adını yazma"
@@ -21,8 +21,11 @@ onayı yok; iş `feature/contact-homedawn-readme` dalında yerel commit.
   bağlantılar diğerleri gibi sarıyor. Ayrı kontrol ajanı çalıştırılmadı (mevcut iki bağlantının birebir kopyası).
 
 ### Açık
-- Bu dal push/merge/yayın için kullanıcı onayı bekliyor (`main` push'u FTP ile canlıya gider; birleşince deploy
-  tetiklenmezse `gh workflow run deploy.yml --ref main`).
+- **Canlı** (2026-12-06): `index.html` ve `PROGRESS.md` repo ile bayt bayt aynı; `homedawn/support.html|privacy.html` 200.
+  `README.md` canlıda 404 — doğru: `deploy.yml` README'yi `exclude` ile yüklemiyor.
+- PR #15 notu düzeltmesi: o birleşmenin push deploy'u gecikmeli de olsa çalışmış (run 47241799830, 4 dk 48 sn); elle
+  tetikleme gereksizdi. Birleşmeden sonra deploy görünmezse önce birkaç dakika bekle.
+- Bu canlı notu yalnız yerel `main`'de commit'li, push edilmedi (yalnız not için yeniden yükleme yapmamak için).
 - İletişim'de Grumpy Lift ve Balancube destek/gizlilik bağlantıları da yok; istenirse aynı kalıpla eklenir.
 - `balancube/support.html` `site.css` düzenine alınabilir; `.game-mystery-paired` kuralları kullanılmıyor.
 
