@@ -1,5 +1,27 @@
 # PROGRESS — celikbasstudio.com
 
+## 2026-12-07 — Daily Orders gizlilik sayfasına Firebase analiz bölümü (CANLIDA)
+
+İstek: Coffee Stand: Daily Orders oturumu (sahip orada "latino ispanyolcası ve brezilya portekizcesini de ekle ve bittikten
+sonra direk yükle marketlere" dedi) Firebase Analytics'li **1.0.1 (3)** sürümünü iki mağazaya yüklüyor; yayın kapısı bu sayfa.
+Canlıya alma onayı sahipten doğrudan bu oturumda alındı ("Evet, canlıya al").
+
+### Yapılanlar
+- **`feature/daily-orders-privacy-firebase`** (`b67e508`, `8029b2f`, 27 Kasım'da hazırlanmıştı) `main`'e birleştirildi
+  (çakışma yok, tek dosya): [coffee-stand-daily-orders/privacy.html](coffee-stand-daily-orders/privacy.html) EN+TR
+  "Analytics / Analiz (Google Analytics for Firebase)" bölümü; içerik için bkz. aşağıdaki 2026-11-27 bloğu.
+- "Updated" tarihi istek üzerine **6 December 2026 / 6 Aralık 2026** yapıldı (birleştirme 7 Aralık gecesine sarktı; Daily
+  Orders oturumu 6 Aralık istedi, mağaza gönderimi de o gün başladı).
+- Brezilya Portekizcesi / Latin Amerika İspanyolcası gizlilik çevirisi **eklenmedi**: istekte "EN yeterli" denildi; sayfa EN+TR.
+
+### Doğrulama
+- Yerel önizleme (8765): EN ve TR'de 3. başlık "Analytics / Analiz (Google Analytics for Firebase)", meta tarih satırları
+  6 Aralık, yatay taşma yok, HTML ayrıştırma temiz, sayfada 12 "firebase" geçişi.
+- Canlı: FTP koşusundan sonra canlı `privacy.html` bilgisayardakiyle birebir aynı ve "Google Analytics for Firebase" içeriyor.
+
+### Açık
+- Daily Orders 1.0.1 (3) mağaza onayları Daily Orders oturumunda takip ediliyor; bu sitede başka iş yok.
+
 ## 2026-12-06 — Tiltumi gizlilik + destek sayfaları (CANLIDA: `582efa6`)
 
 İstek (Tiltumi release oturumundan, sahip onayıyla "Evet, yayınla"): mağaza kayıtlarının gösterdiği
@@ -167,7 +189,7 @@ sorulacak; Firebase metni 1.0.0 (3) onaylanana kadar `main`'e girmez.
 
 ### Açık
 - ~~`feature/daily-orders-live`~~ ✅ 2026-11-27: sahip "Canlıya al" → PR #14, merge `4547e78`, FTP koşusu başarılı; canlı HTML'de iki `appStoreStatus` hapı + `#news-daily-release` + `id6830947712` görüldü.
-- **`feature/daily-orders-privacy-firebase`**: Daily Orders 1.0.0 (3) yayını onaylanınca `main`'e (gerekirse önce `main`'e
+- ~~`feature/daily-orders-privacy-firebase`~~ ✅ 2026-12-07 canlıda (yukarıdaki blok). Eski not: Daily Orders 1.0.0 (3) yayını onaylanınca `main`'e (gerekirse önce `main`'e
   rebase) ve "Updated" tarihini birleştirme gününe çek. O sürüm mağazaya bu sayfa canlı olmadan çıkmamalı.
 - graphify dosyaları (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.codex/`, `.gitignore`, `.gitattributes`) hâlâ bilerek
   commit'siz (FTP her dosyayı yayınlıyor).
