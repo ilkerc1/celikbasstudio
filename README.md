@@ -2,7 +2,7 @@
 
 **Celikbas Studio** resmi çift dilli (İngilizce & Türkçe) web sitesi. Bu repo sitenin kaynağıdır; `main` dalı canlı siteye otomatik yayınlanır.
 
-Oyunlar: **Prizmic**, **Ravel**, **The Coffee Stand**, **Coffee Stand: Daily Orders**, **Grumpy Lift**, **Homedawn**, **Tiltumi**, **Balancube**. Ana sayfadaki "Mystery game" kartı henüz duyurulmamış oyunlar içindir; duyurulmamış bir oyunun adını bu repoya yazmayın (repo herkese açık).
+Oyunlar: **Prizmic**, **Ravel**, **The Coffee Stand**, **Coffee Stand: Daily Orders**, **Grumpy Lift**, **Homedawn**, **Tiltumi**, **Balancube**, **Scoreband**. Ana sayfadaki "Mystery game" kartı henüz duyurulmamış oyunlar içindir; duyurulmamış bir oyunun adını bu repoya yazmayın (repo herkese açık).
 
 ## Dosya Yapısı
 
@@ -17,6 +17,7 @@ Derleme adımı yoktur; dosyalar olduğu gibi yayınlanır.
 - [`grumpy-lift/privacy.html`](./grumpy-lift/privacy.html) · [`grumpy-lift/support.html`](./grumpy-lift/support.html)
 - [`coffee-stand-daily-orders/privacy.html`](./coffee-stand-daily-orders/privacy.html) · [`coffee-stand-daily-orders/support.html`](./coffee-stand-daily-orders/support.html)
 - [`homedawn/privacy.html`](./homedawn/privacy.html) · [`homedawn/support.html`](./homedawn/support.html)
+- [`scoreband/privacy.html`](./scoreband/privacy.html) — Scoreband gizlilik politikası
 - [`balancube/index.html`](./balancube/index.html) — Balancube oyun sayfası · [`balancube/privacy.html`](./balancube/privacy.html) · [`balancube/support.html`](./balancube/support.html)
 - [`assets/site.css`](./assets/site.css) — Tüm sayfaların ortak tasarımı. Renkler dosyanın başındaki `:root` bloğundadır.
 - [`assets/home.css`](./assets/home.css) · [`assets/home.js`](./assets/home.js) — Sadece ana sayfa: üst bölümdeki hareketli prizma sahnesi ve tıklanabilir oyun kartları (`.game-linked`)
