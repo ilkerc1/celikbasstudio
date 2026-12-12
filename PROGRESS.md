@@ -1,5 +1,25 @@
 # PROGRESS — celikbasstudio.com
 
+## 2026-12-12 — Grumpy Lift destek SSS: veri silme + internet cevabı (CANLIDA)
+
+İstek: Grumpy Lift oturumu (gizlilik sayfasından sonra, aynı "hepsini hallet" kapsamında). Canlıya alma onayı sahipten
+doğrudan bu oturumda alındı.
+
+### Yapılanlar
+- **[grumpy-lift/support.html](grumpy-lift/support.html)**, EN + TR:
+  - "How do I delete my data? / Verilerimi nasıl silerim?": "geliştirici hakkında hiç veri tutmuyor, talep gerekmez" cümlesi
+    kalktı. Yerine: Ayarlar → Kullanım verisi açıkken Firebase'e anonim kullanım istatistikleri gider; kişiye değil rastgele
+    uygulama kimliğine bağlı, 14 ay sonra silinir; ayarı kapatmak gönderimi durdurur, uygulamayı silmek kimliği sıfırlar;
+    geliştirici kişiyle eşleştiremediği için tek tek silme talebi karşılanamaz; sorular için e-posta (`mailto:`). Gizlilik
+    politikası bağlantısı aynen kaldı.
+  - **İstekte yoktu, aynı nedenle düzeltildi:** "Does the game need an internet connection? / Oyun internet bağlantısı
+    istiyor mu?" cevabındaki "internete yalnız App Store/Google Play çıkar" cümlesi gizlilik sayfasıyla çelişiyordu; artık
+    Kullanım verisi açıkken bağlantı olduğunda istatistiklerin de gönderildiğini söylüyor.
+
+### Doğrulama
+- HTML ayrıştırma temiz, eski cümleler dosyada yok; yerel önizlemede EN/TR cevaplar ve iki bağlantı (mailto + gizlilik)
+  doğru, 375 px'te taşma yok. Canlı `support.html` bilgisayardakiyle birebir aynı.
+
 ## 2026-12-12 — Grumpy Lift gizlilik sayfası: Android kullanım istatistikleri (CANLIDA)
 
 İstek: Grumpy Lift oturumu (sahibin "hepsini hallet" talimatıyla) Android 1.3.0 (11) Firebase Analytics'e geçtiği için
