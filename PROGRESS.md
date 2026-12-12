@@ -1,5 +1,36 @@
 # PROGRESS — celikbasstudio.com
 
+## 2026-12-12 — Grumpy Lift gizlilik sayfası: Android kullanım istatistikleri (CANLIDA)
+
+İstek: Grumpy Lift oturumu (sahibin "hepsini hallet" talimatıyla) Android 1.3.0 (11) Firebase Analytics'e geçtiği için
+gizlilik sayfasının güncellenmesini istedi; Play Veri güvenliği formu bu sayfa güncellenince doldurulacak. Canlıya alma
+onayı sahipten doğrudan bu oturumda alındı ("Evet, canlıya al").
+
+### Yapılanlar
+- **[grumpy-lift/privacy.html](grumpy-lift/privacy.html)**: kaynak = `Grumpy Lift/docs/store/privacy-policy.md` v3 (2026-12-11,
+  onaylı EN+TR). Sayfanın yapısı/stili korunarak kısa özet ile 1 (toplanan veriler), 4 (internet), 5 (üçüncü taraf),
+  7 (çocuklar), 8 (haklar) bölümleri v3'e göre yeniden yazıldı; 2, 3, 6, 9, 10 aynen kaldı.
+  - Kalkanlar: "Android sürümü oynanış analizi göndermez", "Android'de oyun internet izni bile istemez", "yalnızca iOS".
+  - Eklenenler: iOS + Android 1.3.0'dan itibaren aynı Firebase olayları (seviye başla/bitir/kaybet, ipucu, yeniden başlat/
+    devam, satın alma ekranı ve satın alma durumları, oturum başına açılış süresi + ortalama kare hızı); varsayılan açık,
+    AB/AEA + İngiltere + İsviçre'de ilk açılışta izin sorusu ve izne kadar hiç gönderim yok; Ayarlar → Kullanım verisi ile
+    kapatma; 1.3.0 öncesi Android hiçbir şey toplamaz; reklam kimliği (IDFA / Android Reklam Kimliği) yok, izleme yok,
+    kişiye bağlı değil; Firebase olay verisi en fazla 14 ay; GDPR/KVKK cümlesi; Firebase gizlilik bağlantısı.
+  - **Kaynakta olmayan tek ekleme:** "IP adresi yalnız ülkeyi çıkarmak için kullanılır, saklanmaz" (istekteki özet + genel
+    ölçüm kuralı "IP saklanmaz"; Google Analytics IP'yi kaydetmez).
+  - Kaynaktaki `[VERIFY: backup behaviour]` notları sayfaya alınmadı (yedek cümlesi önceki gibi "dahil olabilir").
+  - Tarih satırı "Updated: 12 December 2026 (Android usage statistics)" / "Güncelleme: 12 Aralık 2026 (Android kullanım
+    istatistikleri)"; meta açıklaması hem etikette hem `descriptions` nesnesinde güncellendi.
+
+### Doğrulama
+- HTML ayrıştırma temiz; eski "iOS only / internet izni / does not send gameplay" ifadeleri dosyada yok.
+- Yerel önizleme (8765): EN ve TR'de 10 başlık, tarih satırları ve meta açıklaması doğru; 375 px'te yatay taşma yok.
+- Canlı: FTP koşusundan sonra canlı `privacy.html` bilgisayardakiyle birebir aynı.
+
+### Açık
+- Android 1.3.0 (11) yayını 2027-01-19 planlı; Play Veri güvenliği formu Grumpy Lift oturumunda.
+- Kaynakta yedekleme davranışı (`allowBackup`, iOS Documents) hâlâ doğrulanmadı; doğrulanınca 2. bölüm sıkılaştırılabilir.
+
 ## 2026-12-07 — Daily Orders gizlilik sayfasına Firebase analiz bölümü (CANLIDA)
 
 İstek: Coffee Stand: Daily Orders oturumu (sahip orada "latino ispanyolcası ve brezilya portekizcesini de ekle ve bittikten
