@@ -1,5 +1,42 @@
 # PROGRESS — celikbasstudio.com
 
+## 2026-12-13 — Oyun durumları: Grumpy Lift Google Play'de, Tiltumi App Store'da (CANLIDA)
+
+İstek (kullanıcı): "balancube hariç bütün oyunların durumlarına bak ve siteyi güncelle".
+
+### Mağaza kontrolü (2026-12-13)
+- App Store: iTunes lookup, geliştirici `artistId 1896724271`, US + TR mağaza → 6 uygulama: Prizmic (6797022970),
+  Ravel (6826682721), The Coffee Stand (6770208331), Daily Orders (6830947712), Grumpy Lift (6837496098) ve **yeni
+  Tiltumi: Cargo Truck Physics (6843501663, `com.celikbasstudio.tiltumi`, çıkış 2026-12-06, ücretsiz + tek IAP)**.
+  Homedawn (`com.celikbasstudio.homedawn`) App Store'da yok.
+- Google Play: ayrıntı sayfaları (`details?id=`) → 200: `com.prizmic.game`, `com.celikbasstudio.ravel`,
+  `com.ilker.coffeestand`, `com.celikbasstudio.dailyorders` ve **yeni `com.grumpy.lift`** ("Grumpy Lift: Elevator Puzzle -
+  Apps on Google Play"); 404: `com.celikbasstudio.tiltumi`, `com.celikbasstudio.homedawn`. Paket adları projelerin
+  `ProjectSettings.asset` dosyalarından okundu. (Eski geliştirici sayfası adresi `developer?id=Celikbas+Studio` 404 verdi.)
+
+### Yapılanlar ([index.html](index.html))
+- **Grumpy Lift**: etiket "On the App Store" → `iOS / Android`; mağaza satırına Google Play bağlantısı (`grumpy-play`).
+- **Tiltumi**: etiket "Coming soon" → `appStoreStatus` ("On the App Store / App Store’da"); açıklamanın altına App Store
+  satırı (`tiltumi-ios`); karta `game-linked` eklendi (destek/gizlilik sayfaları 2026-12-06'dan beri var, kartın tamamı
+  artık destek sayfasına gidiyor). **Hata düzeltmesi:** kartın `.game-meta` satırının sonunda yanlışlıkla kalmış
+  `<span lang="en">iOS / Android</span>` silindi.
+- **Haberler**: en üste "6 December 2026 — Tiltumi is out on the App Store" (`#news-tiltumi-release`, TR `news4*`, bağlantı
+  `news1Link`'i yeniden kullanır). Metin mağaza açıklamasından: 100 seviye, ilk 10 ücretsiz, tek satın alma, reklam/abonelik yok.
+- Değişmeyenler: Prizmic, Ravel, The Coffee Stand, Daily Orders zaten doğruydu; Homedawn "Coming soon"; Balancube'e istek
+  gereği dokunulmadı.
+- **Bilerek bırakılan:** Grumpy Lift ve Daily Orders'ın eski (tarihli) haberlerindeki "Android sürümü yolda" cümleleri
+  yazıldıkları güne ait kayıt olarak kaldı; Grumpy Lift'in Play çıkışı için haber eklenmedi (çıkış tarihi bilinmiyor).
+
+### Doğrulama
+- HTML ayrıştırma temiz. Yerel önizleme 1024 px: yan yana kartların alt satırı aynı yükseklikte (Grumpy/Homedawn 3029,
+  Tiltumi/Balancube 3685); `tiltumi-ios`, `tiltumi-privacy`, `grumpy-ios`, `grumpy-play` tıklanıyor; Tiltumi açıklamasına
+  tıklamak destek bağlantısına düşüyor; 4 haber, ilki Tiltumi. 375 px'te yatay taşma yok.
+- Canlı: FTP koşusundan sonra `index.html` bilgisayardakiyle birebir aynı.
+
+### Açık
+- Tiltumi ve Homedawn Google Play'de herkese açılınca etiketi `iOS / Android` yap, Play bağlantısını ekle; Homedawn App
+  Store'a çıkınca etiket + bağlantı + haber.
+
 ## 2026-12-12 — Grumpy Lift destek SSS: veri silme + internet cevabı (CANLIDA)
 
 İstek: Grumpy Lift oturumu (gizlilik sayfasından sonra, aynı "hepsini hallet" kapsamında). Canlıya alma onayı sahipten
