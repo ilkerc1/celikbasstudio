@@ -43,6 +43,11 @@ yayınlama kapalı olduğu için onaylanınca kendiliğinden yayına çıkar, sa
 ### Doğrulama
 - HTML etiket dengesi betikle ✅. Yerel önizleme (`.claude/launch.json` "site"): EN ve TR bölümleri, başlık/meta
   açıklama dile göre değişiyor; 375 px'te yatay taşma yok.
+- Yayın işi başarılı; canlı `coffee-stand-daily-orders/privacy.html` ve `PROGRESS.md` depodakiyle `cmp` ile birebir aynı.
+
+### Commit'ler
+- `dd33755` — Describe the Daily Orders 1.0.2 play statistics choice in the privacy policy
+- `9a32a28` — Record the Daily Orders 1.0.2 privacy update in PROGRESS
 
 ### Açık
 - Daily Orders oturumuna haber verilmedi (bu iş doğrudan kullanıcıdan geldi). Oradaki "Gizlilik politikası sayfası"
