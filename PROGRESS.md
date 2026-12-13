@@ -1,5 +1,55 @@
 # PROGRESS — celikbasstudio.com
 
+## 2026-12-13 — Daily Orders gizlilik sayfası 1.0.2 (5)'e göre: bölgeye göre izin, Ayarlar anahtarı, teklif + performans olayları (CANLIDA)
+
+İstek (kullanıcı): "Coffee Stand Daily Orders'ın gizlilik politikası sayfasını sitede 1.0.2 (5) sürümüne göre güncelle…
+Doğru bilgiyi … projenin kodundan ve PROGRESS kaydından teyit et." 1.0.2 (5) iki mağazada incelemede; Play yönetilen
+yayınlama kapalı olduğu için onaylanınca kendiliğinden yayına çıkar, sayfanın ondan önce canlı olması gerekiyordu.
+
+### Kaynak (salt okuma, Daily Orders projesi)
+- `PROGRESS.md` blokları: "2026-12-11 — Oyuncu ölçümü…" (bölüm "Gizlilik politikası (celikbasstudio oturumunun işi)") ve
+  "v1.0.2 (5) — iki mağazada incelemeye gönderildi…" (Açık maddesi). Commit `2f2880e`.
+- Kodla teyit: `Assets/CoffeeStand/Core/Meta/AnalyticsConsent.cs` (bölge listesi; kod okunamazsa da sorulur; cevapsız =
+  bölgede kapalı, dışında açık), `Runtime/GameApp.cs` `ApplyAnalyticsChoice` (Apple Ads yalnız izinle),
+  `Runtime/Analytics/AppleAdsAttribution.cs` (kurulum başına bir kez, toplama kapalıysa çalışmaz),
+  `Runtime/Analytics/FirebaseAnalyticsSink.cs` (`SetPlayerAllows`: kapatınca `SetAnalyticsCollectionEnabled(false)` +
+  `ResetAnalyticsData`; reklam consent türleri hep Denied), `Core/Meta/Analytics.cs` (`full_game_offer_shown` +
+  `store_state`, `app_performance` + `load_ms/fps_median/fps_low/memory_gb`, `level_started.retry`),
+  `Content/Localization/en.json` + `tr.json` (Ayarlar kartı adı "Play statistics" / "Oyun istatistikleri").
+
+### Yapılanlar
+- `coffee-stand-daily-orders/privacy.html` (EN+TR):
+  - Sürüm cümlesi: iOS 1.0.0'da Firebase yok; 1.0.1'de varsayılan açık, soru/anahtar yok; 1.0.2'den itibaren iki
+    platformda tercih oyuncuda.
+  - Amaç: bırakma noktası, bölüm iyileştirme, cihazlarda performans, reklam kampanyası ölçümü.
+  - Liste: `retry` bilgisi, yeni teklif olayı (açılış başına en fazla bir kez, mağaza bağlantı durumu), yeni performans
+    olayı (açılış süresi, olağan/en düşük kare hızı, GB cinsinden bellek sınıfı), Firebase'in otomatik uygulama içi satın
+    alma kaydı (ürün/fiyat/para birimi; ödeme bilgisi yok — mağaza beyanlarındaki "Purchase history" ile tutarlılık için
+    eklendi), kimliğin oyun istatistikleri kapatılınca da değiştiği, Apple Ads'in yalnız izinle ve kurulum başına bir kez
+    çalıştığı.
+  - Yeni bölüm **"Your choice: Play statistics" / "Tercihiniz: Oyun istatistikleri"** (ölçüm paragrafından sonra):
+    AB + AEA (İzlanda, Lihtenştayn, Norveç) + Birleşik Krallık + İsviçre'de ilk açılış sorusu, cevaba kadar hiçbir şey
+    gitmez, cevapsız kapatma = kapalı + sonraki açılışta yine sorulur, bölge okunamazsa da sorulur; ülke kodlarının
+    kaynağı (iOS App Store ülkesi, Android SIM/şebeke, dil bölgesi) ve cihazdan çıkmadığı; diğer ülkelerde varsayılan
+    açık; her yerde Ayarlar → Oyun istatistikleri, kapatınca bekleyen olaylar atılır + Firebase cihaz verisi sıfırlanır;
+    test/inceleme kurulumları göndermez; 1.0.1'den güncellemede tercihi uygulamadan önceki birkaç saniyelik açılış kaydı.
+    Karar: bu son madde projenin PROGRESS'inde "bilinçli kompromis" olarak yazılı; gizlemek yerine açıkça yazıldı.
+  - "Oyunu kaldırmak tüm veri toplamayı durdurur" → "istatistikleri kapatmak veya oyunu kaldırmak…".
+  - Cihaz izinleri: Firebase'in eklediği `WAKE_LOCK` ve Google Play Install Referrer bağlantısı.
+  - Tarih: "Updated: 13 December 2026 (version 1.0.2: Play statistics choice)" / "Güncelleme: 13 Aralık 2026 (1.0.2
+    sürümü: oyun istatistikleri tercihi)". Meta açıklama (etiket + JS `descriptions`) "optional play statistics".
+- `coffee-stand-daily-orders/support.html`: ölçümden söz etmiyor, çelişki yok; değiştirilmedi.
+
+### Doğrulama
+- HTML etiket dengesi betikle ✅. Yerel önizleme (`.claude/launch.json` "site"): EN ve TR bölümleri, başlık/meta
+  açıklama dile göre değişiyor; 375 px'te yatay taşma yok.
+
+### Açık
+- Daily Orders oturumuna haber verilmedi (bu iş doğrudan kullanıcıdan geldi). Oradaki "Gizlilik politikası sayfası"
+  açık maddesi kapandı sayılabilir.
+- Sayfa cihazda doğrulanmış davranışı değil kodu anlatıyor: Daily Orders projesinde DebugView/AB izin sorusu cihaz
+  kontrolü hâlâ açık. Cihazda farklı çıkarsa sayfa yeniden güncellenmeli.
+
 ## 2026-12-13 — Oyun durumları: Grumpy Lift Google Play'de, Tiltumi App Store'da (CANLIDA)
 
 İstek (kullanıcı): "balancube hariç bütün oyunların durumlarına bak ve siteyi güncelle".
