@@ -1,6 +1,6 @@
 # PROGRESS — celikbasstudio.com
 
-## 2026-12-14 — Daily Orders gizlilik sayfası 1.0.3 (6)'e göre: günlük hatırlatma, günlük seri, hatırlatma olayları (COMMIT'LENDİ, CANLIDA DEĞİL)
+## 2026-12-14 — Daily Orders gizlilik sayfası 1.0.3 (6)'e göre: günlük hatırlatma, günlük seri, hatırlatma olayları (CANLIDA)
 
 İstek: Daily Orders oturumundan gelen mesaj (sahibin o oturumdaki isteği olarak aktarıldı: "Gizlilik sayfasını celikbasstudio'da güncelle").
 1.0.3 henüz mağazaya yüklenmedi.
@@ -17,10 +17,9 @@
 
 ### Doğrulama
 - HTML etiket dengesi ✅; yerel önizleme: TR/EN'de yeni h2 doğru yerde, taşma yok ✅.
-- **Push edilmedi, canlıda değil**: canlıya alma kullanıcının bu oturumdaki onayını bekliyor (başka oturumun mesajı onay sayılmıyor).
+- Kullanıcı bu oturumda "Evet, canlıya al" dedi → push; `a578512` deploy'u success; canlı `privacy.html` ve `PROGRESS.md` repo ile birebir aynı (`cmp`) ✅. Canlıda tarih satırları ve iki yeni h2 görüldü. Daily Orders oturumuna hash + canlı satırlar bildirildi.
 
 ### Açık
-- Kullanıcı onaylarsa `git push`, deploy bekle, canlı `privacy.html` ile `cmp`, sonra Daily Orders oturumuna hash + canlı satırları bildir.
 - 1.0.3 telefonda denenmedi; davranış farklı çıkarsa sayfa yeniden güncellenir.
 
 ## 2026-12-13 — Daily Orders gizlilik sayfası 1.0.2 (5)'e göre: bölgeye göre izin, Ayarlar anahtarı, teklif + performans olayları (CANLIDA)
