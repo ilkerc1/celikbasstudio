@@ -1,5 +1,28 @@
 # PROGRESS — celikbasstudio.com
 
+## 2026-12-14 — Daily Orders gizlilik sayfası 1.0.3 (6)'e göre: günlük hatırlatma, günlük seri, hatırlatma olayları (COMMIT'LENDİ, CANLIDA DEĞİL)
+
+İstek: Daily Orders oturumundan gelen mesaj (sahibin o oturumdaki isteği olarak aktarıldı: "Gizlilik sayfasını celikbasstudio'da güncelle").
+1.0.3 henüz mağazaya yüklenmedi.
+
+### Yapılanlar
+- **`coffee-stand-daily-orders/privacy.html`** (EN + TR), commit `c5449f1`:
+  - Tarih satırı: "Updated: 14 December 2026 (version 1.0.3: daily reminder and daily streak)" / "Güncelleme: 14 Aralık 2026 (1.0.3 sürümü: günlük hatırlatma ve günlük seri)".
+  - Ayarlar listesine "günlük hatırlatma" eklendi.
+  - Yeni h2 **"Daily reminder and daily streak" / "Günlük hatırlatma ve günlük seri"** ("İlerlemeniz cihazınızda kalır" ile "Analiz" arasında): ilk günlük bulmacadan sonra tek soru, evet denirse işletim sistemi izni; Ayarlar → Günlük hatırlatma; yerel bildirim, push/sunucu/jeton yok; oynanan saat, 09:00–20:00 arası, günde en fazla bir, yalnız sonraki 3 gün, her açılışta yeniden planlanır; seri cihazda takvimden hesaplanır, yeni veri yok.
+  - Analiz listesi: günlük bulmaca olayına seri gün sayısı; yeni madde "Günlük hatırlatma (1.0.3'ten itibaren)": açma/kapama + nerede seçildiği, hatırlatmayla açılış, amaç D1/D7; metin, zaman ve izin durumu gönderilmez.
+  - Cihaz izinleri: Android 13+ bildirim izni, iOS uyarı/ses/rozet, Android'de yeniden başlatmadan sonra hatırlatmaları koruma (RECEIVE_BOOT_COMPLETED), kesin alarm izni yok.
+- Kaynak teyidi (Daily Orders projesi, yalnız okundu, commit `3a0f3db`): `Core/Meta/DailyReminder.cs` (DaysAhead 3, EarliestHour 9, LatestHour 20), `Core/Meta/Analytics.cs` (`reminder_choice`, `reminder_opened`, `daily_completed.streak`), `Editor/ProjectTools.Notifications.cs` (push yetkisi yok, RescheduleOnDeviceRestart, exact alarm yok).
+- Meta description ve sayfanın geri kalanı bilerek değiştirilmedi (istek: başka yere dokunma).
+
+### Doğrulama
+- HTML etiket dengesi ✅; yerel önizleme: TR/EN'de yeni h2 doğru yerde, taşma yok ✅.
+- **Push edilmedi, canlıda değil**: canlıya alma kullanıcının bu oturumdaki onayını bekliyor (başka oturumun mesajı onay sayılmıyor).
+
+### Açık
+- Kullanıcı onaylarsa `git push`, deploy bekle, canlı `privacy.html` ile `cmp`, sonra Daily Orders oturumuna hash + canlı satırları bildir.
+- 1.0.3 telefonda denenmedi; davranış farklı çıkarsa sayfa yeniden güncellenir.
+
 ## 2026-12-13 — Daily Orders gizlilik sayfası 1.0.2 (5)'e göre: bölgeye göre izin, Ayarlar anahtarı, teklif + performans olayları (CANLIDA)
 
 İstek (kullanıcı): "Coffee Stand Daily Orders'ın gizlilik politikası sayfasını sitede 1.0.2 (5) sürümüne göre güncelle…
